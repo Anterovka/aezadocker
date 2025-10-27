@@ -1,0 +1,526 @@
+﻿@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.141 0.005 285.823);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.141 0.005 285.823);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.141 0.005 285.823);
+  --primary: oklch(0.21 0.006 285.885);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.552 0.016 285.938);
+  --accent: oklch(0.967 0.001 286.375);
+  --accent-foreground: oklch(0.21 0.006 285.885);
+  --destructive: oklch(0.577 0.245 27.325);
+  /* Добавляем fallback для border - серый цвет вместо oklch */
+  --border: #d1d5db;
+  --input: #d1d5db;
+  --ring: oklch(0.705 0.015 286.067);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.141 0.005 285.823);
+  --sidebar-primary: oklch(0.21 0.006 285.885);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.967 0.001 286.375);
+  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
+  /* Добавляем fallback для sidebar-border - серый цвет */
+  --sidebar-border: #d1d5db;
+  --sidebar-ring: oklch(0.705 0.015 286.067);
+      --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --border: 215 16.2% 70%;
+        --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --selected: 217.2 32.6% 17.5%;
+    --selected-foreground: 210 40% 98%;
+}
+
+.dark {
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.21 0.006 285.885);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.21 0.006 285.885);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.92 0.004 286.32);
+  --primary-foreground: oklch(0.21 0.006 285.885);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  /* Добавляем fallback для dark border - светлый серый с прозрачностью */
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: oklch(0.552 0.016 286.938);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.21 0.006 285.885);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(42.393% 0.00005 271.152);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.274 0.006 286.033);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  /* Добавляем fallback для dark sidebar-border */
+  --sidebar-border: rgba(255, 255, 255, 0.15);
+  --sidebar-ring: oklch(0.552 0.016 286.938);
+      --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --border: 215 16.2% 46.9%;
+        --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --selected: 210 40% 98%;
+    --selected-foreground: 222.2 47.4% 11.2%;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Добавление теней вместо границ */
+  header {
+    border-bottom: none !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+  [data-slot="sidebar-container"] {
+    border-right: none !important;
+    border-left: none !important;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.03);
+  }
+  .border-r {
+    border-right: none !important;
+    box-shadow: 2px 0 3px rgba(0, 0, 0, 0.03);
+  }
+  .border-l {
+    border-left: none !important;
+    box-shadow: -2px 0 3px rgba(0, 0, 0, 0.03);
+  }
+  .border-b {
+    border-bottom: none !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  }
+  .border-t {
+    border-top: none !important;
+    box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.03);
+  }
+  .border {
+    border-width: 0 !important;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.03);
+  }
+}
+
+/* Глобальные стили для замены границ тенями */
+header,
+header.border-b {
+  border-bottom: none !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Тень для бокового меню с компонентами */
+div[class*="bg-background border-r"] {
+  border-right: none !important;
+  box-shadow: 6px 0 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Тень для сайдбара с компонентами справа (таблица компонентов) */
+div[class*="bg-background border-r"][class*="transition-all"] {
+  border-right: none !important;
+  box-shadow: 8px 0 16px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Тень для главного сайдбара */
+[data-slot="sidebar-container"] {
+  border-right: none !important;
+  border-left: none !important;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Тень для внутреннего содержимого сайдбара */
+[data-slot="sidebar-inner"] {
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.04) !important;
+}
+
+.border-r,
+[class*="border-r"] {
+  border-right: none !important;
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Переопределение тени для сайдбара компонентов - должно быть после общего правила .border-r */
+div.w-64.bg-background.border-r.overflow-hidden.transition-all,
+div.w-16.bg-background.border-r.overflow-hidden.transition-all {
+  border-right: none !important;
+  box-shadow: 8px 0 16px rgba(0, 0, 0, 0.12) !important;
+}
+
+.border-l,
+[class*="border-l"] {
+  border-left: none !important;
+  box-shadow: -2px 0 4px rgba(0, 0, 0, 0.04) !important;
+}
+
+.border-b,
+[class*="border-b"] {
+  border-bottom: none !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+}
+
+.border-t,
+[class*="border-t"] {
+  border-top: none !important;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.04) !important;
+}
+
+.border,
+[class*="border "] {
+  border-width: 0 !important;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Тени для SidebarInset (между меню и компонентами) */
+[data-slot="sidebar-inset"] {
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Тени для кнопок и блоков */
+button[class*="rounded-lg"],
+div[class*="rounded-lg"] {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Специальные тени для важных элементов */
+button:has(svg.w-4.h-4) {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Тень для панели управления (с кнопками undo/redo/zoom/reset) */
+div[class*="bg-background border-b"][class*="p-2"] {
+  border-bottom: none !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08) !important;
+}
+
+.dark div[class*="bg-background border-b"][class*="p-2"] {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Темная тема - светлые тени для видимости */
+.dark header,
+.dark header.border-b {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark [data-slot="sidebar-container"] {
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark [data-slot="sidebar-inner"] {
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark div[class*="bg-background border-r"] {
+  box-shadow: 6px 0 16px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark div[class*="bg-background border-r"][class*="transition-all"] {
+  box-shadow: 8px 0 20px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Переопределение тени для сайдбара компонентов в темной теме */
+.dark div.w-64.bg-background.border-r.overflow-hidden.transition-all,
+.dark div.w-16.bg-background.border-r.overflow-hidden.transition-all {
+  box-shadow: 8px 0 20px rgba(0, 0, 0, 0.6) !important;
+}
+
+.dark div[class*="bg-background border-b"][class*="p-2"] {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark [data-slot="sidebar-inset"] {
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.dark button[class*="rounded-lg"],
+.dark div[class*="rounded-lg"] {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark button:has(svg.w-4.h-4) {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark .border-r,
+.dark [class*="border-r"] {
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark .border-l,
+.dark [class*="border-l"] {
+  box-shadow: -2px 0 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark .border-b,
+.dark [class*="border-b"] {
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark .border-t,
+.dark [class*="border-t"] {
+  box-shadow: 0 -3px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark .border,
+.dark [class*="border "] {
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .mobile-text-xs {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .mobile-p-2 {
+    padding: 0.5rem;
+  }
+
+  .mobile-p-4 {
+    padding: 1rem;
+  }
+
+  .mobile-btn-sm {
+    height: 2rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .mobile-grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .mobile-grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mobile-modal {
+    margin: 1rem;
+    max-height: calc(100vh - 2rem);
+  }
+
+  .mobile-toolbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: hsl(var(--background));
+    border-top: 1px solid hsl(var(--border));
+    padding: 0.5rem;
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-card {
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .mobile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .mobile-form input,
+  .mobile-form textarea,
+  .mobile-form select {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 0.375rem;
+    border: 1px solid hsl(var(--border));
+  }
+
+  .mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .mobile-list-item {
+    padding: 0.75rem;
+    border-radius: 0.375rem;
+    border: 1px solid hsl(var(--border));
+  }
+
+  .mobile-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .mobile-canvas {
+    touch-action: pan-x pan-y;
+    user-select: none;
+  }
+
+  .mobile-notification {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    z-index: 100;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: hsl(var(--background));
+  }
+
+  .mobile-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .mobile-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-tab {
+    flex-shrink: 0;
+    padding: 0.5rem 1rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .mobile-xs-text-sm {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .mobile-xs-p-2 {
+    padding: 0.375rem;
+  }
+
+  .mobile-xs-btn-sm {
+    height: 1.75rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .mobile-xs-grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .tablet-text-base {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .tablet-p-6 {
+    padding: 1.5rem;
+  }
+
+  .tablet-grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tablet-grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

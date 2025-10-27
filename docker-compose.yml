@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  backend:
+    container_name: aeza-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    ports:
+      - "127.0.0.1:3001:3001"  # Привязываем только к localhost
+    volumes:
+      - ./backend/database.db:/app/database.db
+
+  frontend:
+    container_name: aeza-frontend
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - BACKEND_URL=http://localhost/api  # Используем nginx прокси
+      - NEXT_PUBLIC_API_URL=http://138.124.14.152  # Публичный URL для фронтенда
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:3000:3000"  # Привязываем только к localhost
+
+networks:
+  default:
+    name: aeza-network
+

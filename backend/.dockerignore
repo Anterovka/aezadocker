@@ -1,0 +1,12 @@
+.git
+.gitignore
+node_modules
+npm-debug.log
+.dockerignore
+Dockerfile*
+dist
+coverage
+.env*
+.DS_Store
+Thumbs.db
+

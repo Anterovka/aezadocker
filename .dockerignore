@@ -1,0 +1,20 @@
+.git
+.gitignore
+node_modules
+npm-debug.log
+.dockerignore
+Dockerfile*
+
+# Next.js
+.next
+out
+
+# Tests and local
+coverage
+*.local
+.env*
+
+# OS
+.DS_Store
+Thumbs.db
+
